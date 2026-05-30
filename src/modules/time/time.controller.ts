@@ -1,4 +1,12 @@
-import { Body, Controller, Delete, Get, Post, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Post,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import { TimeService } from './time.service';
 import { JwtAuthGuard } from '../../guard/jwt-auth.guard';
 import { AddTimeDto } from './dto/add-time.dto';
@@ -35,8 +43,12 @@ export class TimeController {
   }
 
   @UseGuards(JwtAuthGuard)
-  @Post('/statistic')
-  get(@Body() data: PeriodDto, @UserId() userId: number) {
-    return this.timeService.getStatistic(data, userId);
+  @Get('/statistic')
+  get(
+    @Query('startDate') startDate: string,
+    @Query('endDate') endDate: string,
+    @UserId() userId: number,
+  ) {
+    return this.timeService.getStatistic({ startDate, endDate }, userId);
   }
 }

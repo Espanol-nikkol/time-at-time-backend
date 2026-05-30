@@ -39,6 +39,7 @@ export class TimeService {
   }
 
   async getForPeriod(data: PeriodDto, userId: number): Promise<Time[]> {
+    console.log({ data });
     const { startDate, endDate } = parsePeriodDto(data);
     const user = await this.userService.findById(userId);
     return await this.timeRepository
