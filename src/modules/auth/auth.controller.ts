@@ -1,4 +1,13 @@
-import { Body, Controller, Post, Request, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  HttpStatus,
+  Post,
+  Req,
+  Res,
+  UseGuards,
+} from '@nestjs/common';
+import { Request, Response } from 'express';
 import { AuthService } from './auth.service';
 import { LocalAuthGuard } from '../../guard/local-auth.guard';
 import { JwtAuthGuard } from '../../guard/jwt-auth.guard';
@@ -21,7 +30,7 @@ export class AuthController {
   @ApiOperation({ summary: 'Авторизация' })
   @Post('/login')
   // проверка происходит в LocalAuthGuard
-  async login(@Request() req: Request, @Body() _: LoginDto) {
+  async login(@Req() req: Request, @Body() _: LoginDto) {
     // console.log({ req });
     // @ts-expect-error что-то странное
     return this.authService.login(req.user);
@@ -32,7 +41,7 @@ export class AuthController {
     const user = await this.userService.create(data);
     return {
       userId: user.id,
-      token: await this.jwtService.signAsync({
+      accessToken: await this.jwtService.signAsync({
         sub: user.id,
         username: user.email,
       }),
@@ -41,8 +50,9 @@ export class AuthController {
 
   @UseGuards(JwtAuthGuard)
   @Post('/logout')
-  async logout(@Request() req: Request) {
-    // @ts-expect-error что-то странное
-    return req.logout();
+  async logout(@Res() res: Response) {
+    return res
+      .status(HttpStatus.OK)
+      .json({ message: 'Logged out successfully' });
   }
 }
