@@ -1,5 +1,7 @@
-namespace Global {
-  export type List<T> = {
+export {};
+
+declare global {
+  type List<T> = {
     items: T[];
   };
 }

@@ -1,7 +1,6 @@
 import { Time } from '../../../entities/time.entity';
 import { TimeDto } from '../dto/time.dto';
 import { formatDate } from '../../../utils/date';
-import List = Global.List;
 
 export class TimeFormatter {
   constructor() {}

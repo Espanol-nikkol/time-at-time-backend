@@ -13,8 +13,10 @@ async function bootstrap() {
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
-  writeFileSync('./swagger.json', JSON.stringify(document, null, 2));
   SwaggerModule.setup('api', app, document);
+  writeFileSync('./swagger.json', JSON.stringify(document, null, 2));
   await app.listen(process.env.PORT ?? 3000);
+  console.log(`Application is running on: ${await app.getUrl()}`);
+  console.log(`Swagger UI available at: ${await app.getUrl()}/api`);
 }
 bootstrap();

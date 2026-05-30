@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: ./docker/node/node.dockerfile
+      target: development  # Добавляем target для разработки
+    container_name: nestjs-app-dev
+    ports:
+      - "${PORT}:${PORT}"
+      - "9229:9229"  # Добавляем порт для отладки (опционально)
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=development
+      - CHOKIDAR_USEPOLLING=true  # Для работы в Docker (особенно на Windows/Mac)
+    volumes:
+      - ./src:/app/src
+      - ./test:/app/test          # Опционально: для тестов
+      - ./package.json:/app/package.json
+      - ./package-lock.json:/app/package-lock.json
+      - /app/node_modules         # Сохраняем node_modules в контейнере
+    networks:
+      - dev-network
+    depends_on:
+      mysql:
+        condition: service_healthy
+    command: npm run start:dev
+
+  mysql:
+    build:
+      context: .
+      dockerfile: ./docker/database/database.dockerfile
+    container_name: mysql-dev
+    env_file:
+      - .env
+    ports:
+      - "${DB_PORT}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - dev-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
+      timeout: 20s
+      retries: 10
+
+volumes:
+  mysql_data:
+
+networks:
+  dev-network:
+    driver: bridge
