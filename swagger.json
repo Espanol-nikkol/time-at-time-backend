@@ -1,0 +1,543 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/user": {
+      "post": {
+        "operationId": "UserController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUserDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "User"
+        ]
+      },
+      "get": {
+        "operationId": "UserController_getProfile",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "User"
+        ]
+      }
+    },
+    "/settings/{id}": {
+      "patch": {
+        "operationId": "SettingsController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSettingDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Settings"
+        ]
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "operationId": "AuthController_login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Авторизация",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "operationId": "AuthController_register",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUserDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "operationId": "AuthController_logout",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/time/create": {
+      "post": {
+        "operationId": "TimeController_add",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddTimeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatisticDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Time"
+        ]
+      }
+    },
+    "/api/time/get-for-period": {
+      "get": {
+        "operationId": "TimeController_getForPeriod",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PeriodDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Time"
+        ]
+      }
+    },
+    "/api/time/delete-for-period": {
+      "delete": {
+        "operationId": "TimeController_deleteForPeriod",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteTimesDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatisticDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Time"
+        ]
+      }
+    },
+    "/api/time/statistic": {
+      "post": {
+        "operationId": "TimeController_get",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PeriodDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatisticDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Time"
+        ]
+      }
+    },
+    "/api/statistic": {
+      "post": {
+        "operationId": "StatisticController_get",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PeriodDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatisticDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Statistic"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Ваш API",
+    "description": "Описание API",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [
+    {
+      "name": "tags",
+      "description": ""
+    }
+  ],
+  "servers": [],
+  "components": {
+    "schemas": {
+      "CreateUserDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "test@test.test"
+          },
+          "password": {
+            "type": "string",
+            "example": "1234567890"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "Settings": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "ratioProductiveTimeToRestTime": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "ratioProductiveTimeToRestTime"
+        ]
+      },
+      "User": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "settings": {
+            "$ref": "#/components/schemas/Settings"
+          },
+          "times": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Time"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "email",
+          "password",
+          "settings",
+          "times"
+        ]
+      },
+      "Time": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "date": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "user": {
+            "$ref": "#/components/schemas/User"
+          },
+          "time": {
+            "type": "number"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "rest",
+              "productive"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "date",
+          "user",
+          "time",
+          "type"
+        ]
+      },
+      "UpdateSettingDto": {
+        "type": "object",
+        "properties": {
+          "ratioProductiveTimeToRestTime": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "ratioProductiveTimeToRestTime"
+        ]
+      },
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "test@test.test"
+          },
+          "password": {
+            "type": "string",
+            "example": "1234567890"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "PeriodDto": {
+        "type": "object",
+        "properties": {
+          "startDate": {
+            "type": "string"
+          },
+          "endDate": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "startDate",
+          "endDate"
+        ]
+      },
+      "AddTimeDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "rest",
+              "productive"
+            ]
+          },
+          "value": {
+            "type": "number"
+          },
+          "date": {
+            "type": "string"
+          },
+          "period": {
+            "$ref": "#/components/schemas/PeriodDto"
+          }
+        },
+        "required": [
+          "type",
+          "value",
+          "date",
+          "period"
+        ]
+      },
+      "StatisticDto": {
+        "type": "object",
+        "properties": {
+          "startDate": {
+            "type": "string"
+          },
+          "endDate": {
+            "type": "string"
+          },
+          "restTime": {
+            "type": "number"
+          },
+          "productiveTime": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "startDate",
+          "endDate",
+          "restTime",
+          "productiveTime"
+        ]
+      },
+      "DeleteTimesDto": {
+        "type": "object",
+        "properties": {
+          "startDate": {
+            "type": "string"
+          },
+          "endDate": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "rest",
+              "productive"
+            ]
+          }
+        },
+        "required": [
+          "startDate",
+          "endDate"
+        ]
+      }
+    }
+  }
+}
