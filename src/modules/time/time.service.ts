@@ -8,8 +8,7 @@ import { PeriodDto } from './dto/get-time-for-period.dto';
 import { parseDate, parsePeriodDto } from '../../utils/date';
 import { DeleteTimesDto } from './dto/delete-times.dto';
 import { StatisticDto } from '../statistic/dto/statistic.dto';
-import { pipe } from 'fp-ts/function';
-import * as A from 'fp-ts/Array';
+import { differenceInDays } from 'date-fns';
 
 @Injectable()
 export class TimeService {
@@ -39,7 +38,6 @@ export class TimeService {
   }
 
   async getForPeriod(data: PeriodDto, userId: number): Promise<Time[]> {
-    console.log({ data });
     const { startDate, endDate } = parsePeriodDto(data);
     const user = await this.userService.findById(userId);
     return await this.timeRepository
@@ -47,6 +45,7 @@ export class TimeService {
       .where({ user })
       .andWhere('time.date >= :startDate', { startDate })
       .andWhere('time.date <= :endDate', { endDate })
+      .orderBy('time.date')
       .getMany();
   }
 
@@ -67,31 +66,40 @@ export class TimeService {
     );
   }
 
-  private addTimeTo(dto: StatisticDto, data: Time): StatisticDto {
-    if (data.type === TimeType.Rest) {
-      return {
-        ...dto,
-        restTime: dto.restTime + data.time,
-      };
-    }
-    return {
-      ...dto,
-      productiveTime: dto.productiveTime + data.time,
-    };
-  }
-
   private calculateStatistic(records: Time[], data: PeriodDto) {
-    return pipe(
-      records,
-      A.reduce(
-        {
-          ...data,
-          restTime: 0,
-          productiveTime: 0,
-        },
-        this.addTimeTo,
-      ),
-    );
+    const { startDate } = parsePeriodDto(data);
+    const result: StatisticDto = {
+      ...data,
+      restTime: 0,
+      productiveTime: 0,
+      streak: 0,
+      countRecords: 0,
+    };
+
+    let lastDay = startDate;
+
+    for (const record of records) {
+      const diff = differenceInDays(record.date, lastDay);
+      switch (diff) {
+        case 1:
+          result.streak += 1;
+          break;
+        case 0:
+          break;
+        default:
+          result.streak = 0;
+      }
+
+      result.countRecords += 1;
+      if (record.type === TimeType.Rest) {
+        result.restTime += record.time;
+      } else {
+        result.productiveTime += record.time;
+      }
+      lastDay = record.date;
+    }
+
+    return result;
   }
 
   async getStatistic(data: PeriodDto, userId: number): Promise<StatisticDto> {

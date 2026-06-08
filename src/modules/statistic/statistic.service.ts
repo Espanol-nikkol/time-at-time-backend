@@ -32,6 +32,8 @@ export class StatisticService {
           ...data,
           restTime: 0,
           productiveTime: 0,
+          streak: 0,
+          countRecords: 0,
         },
         this.addTimeTo,
       ),

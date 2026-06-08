@@ -3,4 +3,6 @@ export class StatisticDto {
   endDate: string;
   restTime: number;
   productiveTime: number;
+  countRecords: number;
+  streak: number;
 }
